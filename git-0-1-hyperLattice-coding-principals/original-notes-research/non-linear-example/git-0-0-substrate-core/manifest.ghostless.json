@@ -1,0 +1,44 @@
+{
+  "schema": "ghostless-manifest-v1",
+  "resolver": {
+    "platform_anchor": "git",
+    "coordinate_format": "git-<x>-<y>-<semantic-slug>",
+    "primary_key": ["x", "y"],
+    "lookup_mode": "coordinate_first"
+  },
+  "lattice": [
+    {
+      "coordinate": { "x": 0, "y": 0 },
+      "path": "git-0-0-substrate-core",
+      "semantic_overlay": "phi-zero-stabilization",
+      "intent": "Establish substrate and locked rules"
+    },
+    {
+      "coordinate": { "x": 0, "y": 1 },
+      "path": "git-0-1-ignition-main",
+      "semantic_overlay": "delta-initialization",
+      "intent": "Initialize ignition threshold"
+    },
+    {
+      "coordinate": { "x": 0, "y": 2 },
+      "path": "git-0-2-runtime-api",
+      "semantic_overlay": "recursive-loop-engine",
+      "intent": "Run active field updates"
+    },
+    {
+      "coordinate": { "x": 1, "y": 0 },
+      "path": "git-1-0-interface-ui",
+      "semantic_overlay": "projection-surface",
+      "intent": "Render interface outputs"
+    }
+  ],
+  "actions": [
+    "seed_field",
+    "diffuse_state",
+    "compute_laplacian",
+    "gate_persistence",
+    "emit_bloom_report",
+    "route_runtime"
+  ],
+  "forbidden_verbs": ["handle", "process", "manage", "do"]
+}

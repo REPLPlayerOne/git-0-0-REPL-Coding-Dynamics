@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "@substrate":  ["0.0_SUBSTRATE/allen_cahn_engine"],
+      "@lattice/*":  ["0.1_LATTICE/*"],
+      "@cycles/*":   ["0.2_CYCLES/*"],
+      "@apex/*":     ["+Z_APEX/*"],
+      "@base/*":     ["-Z_BASE/*"],
+      "@forward/*":  ["+Y_FORWARD/*"],
+      "@memory/*":   ["-Y_MEMORY/*"],
+      "@lateral/*":  ["+X_LATERAL/*"],
+      "@audit/*":    ["-X_AUDIT/*"],
+      "@core":       ["0.0_SUBSTRATE/registry"]
+    },
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"]
+}

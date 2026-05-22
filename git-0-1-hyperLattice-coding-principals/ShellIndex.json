@@ -1,0 +1,89 @@
+{
+  "applicationName": "git-0-0-hyperLattice-coding-principals",
+  "version": "1.0.0",
+  "substrate": "ITT-HYPERLATTICE-V1",
+  "authored_by": "Armstrong Knight — intent-tensor-theory.com",
+
+  "layers": {
+    "0.0": "CTS-Substrate",
+    "0.1": "HyperLattice-Graph",
+    "0.2": "Cycle-Objects-3D",
+    "+Z":  "Apex-Selection-Bloom",
+    "-Z":  "Base-Identity-Axioms",
+    "+Y":  "Forward-Intent-Gradient",
+    "-Y":  "Memory-Phase-Residue",
+    "+X":  "Lateral-Broadcast",
+    "-X":  "Audit-Feedback"
+  },
+
+  "coordinate_map": {
+    "0.0.a": { "file": "0.0_SUBSTRATE/allen_cahn_engine.ts",  "intent": "CTS_FIELD_SOLVER",        "operator": "∂Φ/∂t = η∇²Φ + μΦ³ − νΦ" },
+    "0.0.b": { "file": "0.0_SUBSTRATE/registry.ts",           "intent": "RESONANCE_REGISTRY_V2",   "operator": "D_eff → 0 at resonance" },
+    "0.0.c": { "file": "0.0_SUBSTRATE/phi_initializer.ts",    "intent": "GROUND_STATE_SEED",       "operator": "Φ=0 → ε crossing" },
+
+    "0.1.a": { "file": "0.1_LATTICE/node_atom.ts",            "intent": "LATTICE_NODE_V",          "operator": "Ψ_i = embed(i)/||embed(i)||" },
+    "0.1.b": { "file": "0.1_LATTICE/weight_matrix.ts",        "intent": "COUPLING_OPERATOR_W",     "operator": "W_ij = cos^1.35 if cos > 0.16" },
+    "0.1.c": { "file": "0.1_LATTICE/field_diffuser.ts",       "intent": "FIELD_DIFFUSION_PHI",     "operator": "φ(t+1) = λs + (1-λ)D⁻¹Wφ(t)" },
+    "0.1.d": { "file": "0.1_LATTICE/spectral_engine.ts",      "intent": "EIGENMODE_DECOMPOSITION", "operator": "φ = Σ_k a_k v_k" },
+
+    "0.2.a": { "file": "0.2_CYCLES/cycle_detector.ts",        "intent": "CYCLE_FINDER",            "operator": "simple_cycles(G)" },
+    "0.2.b": { "file": "0.2_CYCLES/cycle_persistence.ts",     "intent": "CYCLE_SELECTION_SC",      "operator": "S_C = Σφ / Σ|Δφ| ≥ 1" },
+    "0.2.c": { "file": "0.2_CYCLES/object_manifest.ts",       "intent": "OBJECT_REGISTRY_3D",      "operator": "Object = {C : S_C ≥ 1}" },
+
+    "+Z.a":  { "file": "+Z_APEX/s_gate.ts",                   "intent": "NODE_SELECTION_GATE",     "operator": "S_i = φ / |Δφ| ≥ 1" },
+    "+Z.b":  { "file": "+Z_APEX/bloom_engine.ts",             "intent": "BLOOM_QUOTIENT_Q",        "operator": "Q = A_tot / (Θ·[η₁Var + η₂H])" },
+    "+Z.c":  { "file": "+Z_APEX/tessellation_gate.ts",        "intent": "INTRATESSELLATION_CHECK", "operator": "Morse-Smale decomp of U on S²" },
+
+    "-Z.a":  { "file": "-Z_BASE/axioms.ts",                   "intent": "CTS_DIMENSIONLESS",       "operator": "η=0.08, μ=1.2, ν=0.35, ε=0.01" },
+    "-Z.b":  { "file": "-Z_BASE/sub_keys.ts",                 "intent": "SUB_KEY_PRIMITIVES",      "operator": "k_xyz, k_pol, k_curl, k_freq, k_N" },
+    "-Z.c":  { "file": "-Z_BASE/void_geometry.ts",            "intent": "VOID_GEOMETRY_GVOID",     "operator": "G_void = Top{Σ(τ)}" },
+
+    "+Y.a":  { "file": "+Y_FORWARD/intent_vector.ts",         "intent": "INTENT_UNIT_VECTOR",      "operator": "Ψ_i unit vector" },
+    "+Y.b":  { "file": "+Y_FORWARD/intrapolarity.ts",         "intent": "OPEN_BOND_SITES",         "operator": "ξ_intra ∝ ∇(1 - ELF)" },
+    "+Y.c":  { "file": "+Y_FORWARD/routing_logic.ts",         "intent": "DISTANCE_COLLAPSE",       "operator": "D_eff = D₀/(1 + Ψ_A·Ψ_B)" },
+
+    "-Y.a":  { "file": "-Y_MEMORY/sigma_store.ts",            "intent": "PHASE_RESIDUE_SIGMA",     "operator": "σ = unclosed phase tension" },
+    "-Y.b":  { "file": "-Y_MEMORY/phi_history.ts",            "intent": "FIELD_TIME_SERIES",       "operator": "φ(t) stored across iterations" },
+    "-Y.c":  { "file": "-Y_MEMORY/residue_sink.ts",           "intent": "SUBPERSISTENT_ARCHIVE",   "operator": "S < 1 → σ archive" },
+
+    "+X.a":  { "file": "+X_LATERAL/event_emitter.ts",         "intent": "BROADCAST_BUS",           "operator": "Tension broadcast" },
+    "+X.b":  { "file": "+X_LATERAL/tessellation_bond.ts",     "intent": "MODULE_BONDING_EVENT",    "operator": "BET catastrophe at bond" },
+    "+X.c":  { "file": "+X_LATERAL/manifold_expander.ts",     "intent": "BLOOM_SUBGEOMETRY",       "operator": "Q > 1.1 → spawn sub-axes" },
+
+    "-X.a":  { "file": "-X_AUDIT/audit_loop.ts",              "intent": "POST_EXEC_S_UPDATE",      "operator": "S += δS after run" },
+    "-X.b":  { "file": "-X_AUDIT/entropy_tracker.ts",         "intent": "FIELD_ENTROPY_TRACK",     "operator": "p_i = φ_i/Σφ → H(φ)" },
+    "-X.c":  { "file": "-X_AUDIT/stability_basin.ts",         "intent": "BASIN_VISUALIZATION",     "operator": "S_i(t) plot over field" }
+  },
+
+  "stateEngines": {
+    "allenCahnSolver": {
+      "coordinate": "0.0.a",
+      "logic": "settleField(nodeIds, W, seed, maxIterations)",
+      "output": "FieldState with φ*(t) at equilibrium"
+    },
+    "bloomEngine": {
+      "coordinate": "+Z.b",
+      "logic": "computeQ(nodeIds, phi, W)",
+      "output": "BloomMetrics with Q, variance, entropy, isBloom"
+    },
+    "cycleObjectEngine": {
+      "coordinate": "0.2.b",
+      "logic": "buildObjectManifest(W, phi, phi_prev)",
+      "output": "{objects, anchors, noise}"
+    },
+    "voidGeometryEngine": {
+      "coordinate": "-Z.c",
+      "logic": "computeVoidGeometry(moduleId, couplings, maxBondSites)",
+      "output": "ModuleVoidGeometry with openSites, intrapolarity, phaseResidue"
+    }
+  },
+
+  "open_problems": {
+    "dimensional_anchoring": {
+      "description": "Convert CTS dimensionless units to runtime units (ms, ops/s, bytes)",
+      "parallel": "Pre-Veil Mechanics Vol I Appendix B — the same problem at physics scale",
+      "status": "OPEN — staged for hyperLattice-V2",
+      "what_unlocks": "All persistence thresholds become quantitative in physical time"
+    }
+  }
+}

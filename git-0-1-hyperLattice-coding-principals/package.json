@@ -1,0 +1,22 @@
+{
+  "name": "git-0-0-hyperLattice-coding-principals",
+  "version": "1.0.0",
+  "description": "ITT HyperLattice — field-dynamic computation replacing path-dependent imports",
+  "type": "module",
+  "main": "0.0_SUBSTRATE/registry.ts",
+  "scripts": {
+    "gate":    "ts-node +Z_APEX/s_gate.ts",
+    "bloom":   "ts-node +Z_APEX/bloom_engine.ts",
+    "settle":  "ts-node 0.0_SUBSTRATE/allen_cahn_engine.ts",
+    "audit":   "ts-node -X_AUDIT/audit_loop.ts",
+    "build":   "npm run gate && tsc",
+    "test":    "ts-node tests/field_test.ts"
+  },
+  "author": "Armstrong Knight — intent-tensor-theory.com",
+  "license": "CC-BY-NC-4.0",
+  "dependencies": {
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0",
+    "tsconfig-paths": "^4.2.0"
+  }
+}

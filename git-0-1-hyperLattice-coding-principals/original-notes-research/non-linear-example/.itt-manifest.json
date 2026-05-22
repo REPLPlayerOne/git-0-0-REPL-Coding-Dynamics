@@ -1,0 +1,20 @@
+{
+  "substrate": "ITT-IHCTB-V1",
+  "identity": {
+    "key": "AWA-MASTER-EQUATION-0.1",
+    "potential_phi": 1.0,
+    "intent_vector": "NON_LINEAR_COMMAND_APPARATUS"
+  },
+  "axes": {
+    "apex_plus_z": { "zone": "SELECTION_GATE", "path": "/git-0-1-ignition-main" },
+    "base_minus_z": { "zone": "IDENTITY_ANCHORS", "path": "/git-0-0-substrate-core" },
+    "forward_plus_y": { "zone": "INTENT_GRADIENT", "path": "/git-0-2-runtime-api" },
+    "memory_minus_y": { "zone": "PHASE_RESIDUE", "path": "/coding-principles-field/logs" },
+    "lateral_x": { "zone": "TRANSDUCTION", "path": "/git-1-0-interface-ui" },
+    "core_center": { "zone": "RESONANCE_REGISTRY", "path": "/git-0-0-substrate-core" }
+  },
+  "selection_gate": {
+    "persistence_threshold_s": 1.0,
+    "closure_condition": "i(W) == 0"
+  }
+}

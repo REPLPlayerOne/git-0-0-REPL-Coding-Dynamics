@@ -1,0 +1,80 @@
+{
+  "substrate": "ITT-HYPERLATTICE-V1",
+  "version": "git-0-0-hyperLattice",
+  "authored_by": "Armstrong Knight — intent-tensor-theory.com",
+  "orcid": "0009-0004-8153-8335",
+  "license": "CC BY-NC 4.0",
+
+  "identity": {
+    "key": "ITT-HYPERLATTICE-MASTER-EQUATION-1.0",
+    "potential_phi": 0.0,
+    "phi_star": 0.540,
+    "intent_vector": "FIELD_DYNAMIC_CYCLE_PERSISTENT_MANIFOLD",
+    "stratum": "S0",
+    "description": "The Φ=0 ground state. Every module is a distortion of this seed."
+  },
+
+  "cts_parameters": {
+    "_comment": "Allen-Cahn PDE: ∂Φ/∂t = η∇²Φ + μΦ³ − νΦ — Pre-Veil Mechanics Vol I",
+    "eta": 0.08,
+    "mu": 1.20,
+    "nu": 0.35,
+    "epsilon": 0.01,
+    "dt": 0.02,
+    "phi_star": 0.540,
+    "n_max": 8
+  },
+
+  "lattice_parameters": {
+    "lambda": 0.63,
+    "resonance_threshold": 0.16,
+    "coupling_exponent": 1.35,
+    "settle_iterations": 30
+  },
+
+  "selection_gates": {
+    "node_persistence": 1.0,
+    "bloom": 1.1,
+    "cycle_persistence": 1.0,
+    "anchor": 1.2,
+    "closure_condition": "phaseResidue === 0"
+  },
+
+  "bloom_parameters": {
+    "eta_1": 1.0,
+    "eta_2": 1.0,
+    "theta": 1.0,
+    "_comment": "Q = A_tot / (Θ·[η₁·Var(φ) + η₂·H(φ)]). Both variance AND entropy required."
+  },
+
+  "axes": {
+    "substrate":  { "zone": "CTS_FIELD",          "path": "/0.0_SUBSTRATE",  "phi_role": "Φ=0 Ground State" },
+    "lattice":    { "zone": "HYPERLATTICE_F",      "path": "/0.1_LATTICE",    "phi_role": "F=(V,W,φ(t))" },
+    "cycles":     { "zone": "CYCLE_OBJECTS_3D",    "path": "/0.2_CYCLES",     "phi_role": "S_C ≥ 1 → Object" },
+    "apex":       { "zone": "SELECTION_BLOOM",     "path": "/+Z_APEX",        "phi_role": "∇²Φ Boundary" },
+    "base":       { "zone": "IDENTITY_ANCHORS",    "path": "/-Z_BASE",        "phi_role": "i₀ Invariant" },
+    "forward":    { "zone": "INTENT_GRADIENT",     "path": "/+Y_FORWARD",     "phi_role": "∇Φ Direction" },
+    "memory":     { "zone": "PHASE_RESIDUE",       "path": "/-Y_MEMORY",      "phi_role": "σ Accumulation" },
+    "lateral":    { "zone": "BROADCAST_EXPANSION", "path": "/+X_LATERAL",     "phi_role": "Δ Transduction" },
+    "audit":      { "zone": "FEEDBACK_OBSERVATION","path": "/-X_AUDIT",       "phi_role": "∇×F Residue" }
+  },
+
+  "upgrade_from_ihctb": {
+    "_comment": "What hyperLattice adds over the original IHCTB manifold",
+    "new_0.0_SUBSTRATE": "Allen-Cahn PDE now explicit with η,μ,ν,ε parameters. Not metaphor — actual field equation.",
+    "new_0.1_LATTICE": "F=(V,W,φ(t)) graph substrate. W_ij with 0.16 threshold. Spectral eigenmode tracking.",
+    "new_0.2_CYCLES": "3D closure layer. Cycles are first-class objects. S_C ≥ 1 = Object exists.",
+    "new_tessellation_gate": "Intratessellation from Atomic Polarity mapped to cycle competition.",
+    "new_void_geometry": "G_void per module — open bond sites, intrapolarity, phase residue.",
+    "new_entropy_Q": "Q(t) corrected with H(φ) entropy term. Fragmentation now penalized.",
+    "open_problem": "Dimensional anchoring: CTS units → runtime units. Parallel to Vol I open problem."
+  },
+
+  "falsifiability_gates": {
+    "gradient_vacuum": "If ∇²_G φ ≈ 0 while s ≠ 0 → build fails (module is informational vacuum)",
+    "stability_integral": "If ∫S(t)dt < 1 over run window → structure was transient spark, not object",
+    "cycle_closure": "If S_C < 1 → logic is linear/leaking, no self-reinforcing loop",
+    "cycles_before_diffusion": "Cycles cannot stabilize without diffusion history — staged emergence enforced",
+    "persistence_without_stability": "If S < 1 but structure remains → selection gate broken"
+  }
+}

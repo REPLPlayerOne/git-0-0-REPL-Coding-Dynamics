@@ -1,0 +1,32 @@
+// Datalog examples in Soufflé syntax.
+// To run: `souffle -F . -D - datalog_examples.dl`
+
+.decl edge(x: number, y: number)
+.decl path(x: number, y: number)
+.output path
+
+edge(1, 2). edge(2, 3). edge(3, 4). edge(4, 5).
+
+// Transitive closure: two rules
+path(X, Y) :- edge(X, Y).
+path(X, Y) :- edge(X, Z), path(Z, Y).
+
+// Same-generation example
+.decl parent(p: symbol, c: symbol)
+.decl sg(x: symbol, y: symbol)
+.output sg
+
+parent("alice", "bob"). parent("alice", "cathy").
+parent("bob", "dan").  parent("cathy", "ellen").
+
+sg(X, X) :- parent(_, X).
+sg(X, Y) :- parent(P, X), parent(Q, Y), sg(P, Q).
+
+// Negation as failure (stratified): blocked paths
+.decl blocked(x: number)
+blocked(3).
+
+.decl reachable_safe(x: number, y: number)
+.output reachable_safe
+
+reachable_safe(X, Y) :- path(X, Y), !blocked(X), !blocked(Y).

@@ -1,0 +1,26 @@
+# Bazel: constructive-trace + topological.
+
+cc_library(
+    name = "mathlib",
+    srcs = ["math.cc"],
+    hdrs = ["math.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "app",
+    srcs = ["main.cc"],
+    deps = [":mathlib"],
+)
+
+py_library(
+    name = "intent_engine",
+    srcs = glob(["src/intent/*.py"]),
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "intent_engine_test",
+    srcs = ["tests/test_intent_engine.py"],
+    deps = [":intent_engine"],
+)
